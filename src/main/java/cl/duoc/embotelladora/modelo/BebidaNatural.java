@@ -10,19 +10,11 @@ public class BebidaNatural extends Producto{
         this.setContieneConservantes(contieneConservantes);
     }
 
-    public double getPorcentajeFruta() {
-        return porcentajeFruta;
-    }
-    public void setPorcentajeFruta(double porcentajeFruta) {
-        this.porcentajeFruta = porcentajeFruta;
-    }
+    public double getPorcentajeFruta() {return porcentajeFruta;}
+    public void setPorcentajeFruta(double porcentajeFruta) {this.porcentajeFruta = porcentajeFruta;}
 
-    public boolean isContieneConservantes() {
-        return contieneConservantes;
-    }
-    public void setContieneConservantes(boolean contieneConservantes) {
-        this.contieneConservantes = contieneConservantes;
-    }
+    public boolean isContieneConservantes() {return contieneConservantes;}
+    public void setContieneConservantes(boolean contieneConservantes) {this.contieneConservantes = contieneConservantes;}
 
     @Override
     public double calcularPrecio() {

@@ -10,27 +10,17 @@ public class AguaEmbotellada extends Producto{
         this.setTipoAgua(tipoAgua);
     }
 
-    public String getTipoAgua() {
-        return tipoAgua;
-    }
+    public String getTipoAgua() {return tipoAgua;}
     public void setTipoAgua(String tipoAgua) {
         this.tipoAgua = tipoAgua;
     }
 
-    public String getOrigen() {
-        return Origen;
-    }
-    public void setOrigen(String origen) {
-        Origen = origen;
-    }
+    public String getOrigen() {return Origen;}
+    public void setOrigen(String origen) {Origen = origen;}
 
     @Override
-    public double calcularPrecio() {
-        return 0;
-    }
+    public double calcularPrecio() {return 0;}
 
     @Override
-    public String obtenerDescripcion() {
-        return "";
-    }
+    public String obtenerDescripcion() {return "";}
 }
