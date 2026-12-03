@@ -1,16 +1,15 @@
 package cl.duoc.embotelladora.modelo;
 
 public abstract class Producto {
-    private String codigo;
-    private String nombre;
-    private double precioUnitario;
-    private int stock;
-    private int volumenMl;
+    protected String codigo;
+    protected String nombre;
+    protected double precioUnitario;
+    protected int stock;
+    protected int volumenMl;
 
 //Constructores
-    private Producto() {
+    public Producto() {
     }
-
     public Producto(String codigo, String nombre, double precioUnitario, int stock, int volumenMl) {
         this.setCodigo(codigo);
         this.setNombre(nombre);
@@ -24,7 +23,7 @@ public abstract class Producto {
         return codigo;
     }
     public void setCodigo(String codigo) {
-            this.codigo = codigo;
+        this.codigo = codigo;
     }
 
     public String getNombre() {
@@ -61,29 +60,8 @@ public abstract class Producto {
     public abstract String obtenerDescripcion();
 
     public void agregarStock(int stock){
-        if (stock > 0){
-            try {
-                int stockActual = getStock();
-                setStock(stock+stockActual);
-            }catch (Exception e) {
-                throw new RuntimeException(e);
-            }
-        }
     }
 
     public void descontarStock(int stock){
-        if (stock > 0){
-            try {
-                int stockActual = getStock();
-                if(stockActual < stock){
-                    System.out.println("Stock a descontar es mayor a stock actual.");
-                    return;
-                }else {
-                    setStock(stockActual-stock);
-                }
-            } catch (Exception e) {
-                throw new RuntimeException(e);
-            }
-        }
     }
 }

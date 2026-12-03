@@ -6,6 +6,17 @@ public class Cliente {
     private String direccion;
     private String telefono;
 
+    //Constructor
+
+    public Cliente(String rut, String nombre, String direccion, String telefono){
+        this.setRut(rut);
+        this.setNombre(nombre);
+        this.setDireccion(direccion);
+        this.setTelefono(telefono);
+    }
+
+    //Getters y Setters
+
     public String getRut() {
         return rut;
     }
@@ -38,12 +49,5 @@ public class Cliente {
         this.telefono = telefono;
     }
 
-    public Cliente(String rut, String nombre, String direccion, String telefono){
-        this.rut = rut;
-        this.nombre = nombre;
-        this.direccion = direccion;
-        this.telefono = telefono;
 
-
-    }
 }
