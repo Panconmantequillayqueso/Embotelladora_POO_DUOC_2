@@ -1,0 +1,47 @@
+package cl.duoc.embotelladora.modelo;
+
+import java.time.LocalDate;
+import java.util.List;
+
+public class Despacho {
+    private String numeroDespacho;
+    private LocalDate fecha;
+    private Cliente cliente;
+    private List<DetalleDespacho> detalles;
+    private EstadoDespacho estado;
+
+    public String getNumeroDespacho() {return numeroDespacho;}
+    public void setNumeroDespacho(String numeroDespacho) {this.numeroDespacho = numeroDespacho;}
+
+    public LocalDate getFecha() {return fecha;}
+    public void setFecha(LocalDate fecha) {this.fecha = fecha;}
+
+    public Cliente getCliente() {return cliente;}
+    public void setCliente(Cliente cliente) {this.cliente = cliente;}
+
+    public List<DetalleDespacho> getDetalles() {return detalles;}
+    public void setDetalles(List<DetalleDespacho> detalles) {this.detalles = detalles;}
+
+    public EstadoDespacho getEstado() {return estado;}
+    public void setEstado(EstadoDespacho estado) {this.estado = estado;}
+
+    public void agregarDetalle(Producto producto, int cantidad){
+    }
+
+    public double calcularTotal(){
+        return 0;
+    }
+
+    public int calcularTotalUnidades(){
+        return 0;
+    }
+
+    public String confirmarDespacho(){
+        return "";
+    }
+
+    public String cancelarDespacho(){
+        return "";
+    }
+
+}
