@@ -1,8 +1,5 @@
 package cl.duoc.embotelladora.modelo;
 
-
-import java.util.InputMismatchException;
-
 public abstract class Producto {
     private String codigo;
     private String nombre;
