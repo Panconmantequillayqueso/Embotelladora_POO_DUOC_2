@@ -1,16 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.VBox?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="cl.duoc.embotelladora.HelloController">
+<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/27.0.1.1" fx:controller="cl.duoc.embotelladora.HelloController">
     <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
+   <Label text="Sistema de gestion de embotelladora" />
+    <Button text="Registrar Productos" />
+   <Button mnemonicParsing="false" text="Listar productos" />
+   <Button mnemonicParsing="false" text="Registrar produccion" />
+   <Button mnemonicParsing="false" text="Consultar inventario" />
+   <Button mnemonicParsing="false" text="Crear despacho" />
+   <Button mnemonicParsing="false" text="Agregar productos a despacho" />
+   <Button mnemonicParsing="false" text="Confirmar despacho" />
+   <Button mnemonicParsing="false" text="Ver historial de despachos" />
+   <Button mnemonicParsing="false" text="Ver detalle de despacho" />
+   <Button mnemonicParsing="false" text="Salir" />
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
+    <Label fx:id="welcomeText" />
 </VBox>

@@ -10,6 +10,11 @@ public class Despacho {
     private Cliente cliente;
     private ArrayList<DetalleDespacho> detalles = new ArrayList<>();
     private EstadoDespacho estado;
+    public enum EstadoDespacho{
+        PENDIENTE,
+        CONFIRMADO,
+        CANCELADO
+    }
 
 
     public String getNumeroDespacho() {return numeroDespacho;}
