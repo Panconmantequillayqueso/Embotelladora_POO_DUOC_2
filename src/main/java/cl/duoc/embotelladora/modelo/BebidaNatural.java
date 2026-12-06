@@ -18,7 +18,8 @@ public class BebidaNatural extends Producto{
 
     @Override
     public double calcularPrecio() {
-        return 0;
+        double recargoFruta = (precioUnitario * porcentajeFruta)/100;
+        return precioUnitario + recargoFruta;
     }
 
     @Override

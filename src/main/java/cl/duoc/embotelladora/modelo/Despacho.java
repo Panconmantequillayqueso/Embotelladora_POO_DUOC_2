@@ -10,6 +10,7 @@ public class Despacho {
     private List<DetalleDespacho> detalles;
     private EstadoDespacho estado;
 
+
     public String getNumeroDespacho() {return numeroDespacho;}
     public void setNumeroDespacho(String numeroDespacho) {this.numeroDespacho = numeroDespacho;}
 
@@ -26,6 +27,7 @@ public class Despacho {
     public void setEstado(EstadoDespacho estado) {this.estado = estado;}
 
     public void agregarDetalle(Producto producto, int cantidad){
+
     }
 
     public double calcularTotal(){
