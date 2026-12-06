@@ -1,11 +1,97 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
-   <children>
-      <Label text="Registrar producto" />
-   </children>
-</VBox>
+<ScrollPane fitToWidth="true" prefHeight="620" prefWidth="600"
+            xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.embotelladora.controller.RegistrarProductoController">
+   <VBox spacing="10">
+      <padding>
+         <Insets top="20" right="24" bottom="20" left="24" />
+      </padding>
+      <Label text="Registrar producto" style="-fx-font-size: 22px; -fx-font-weight: bold;" />
+      <HBox alignment="CENTER_LEFT" spacing="12">
+         <Label minWidth="155" text="Tipo de producto" />
+         <ComboBox fx:id="tipoProducto" prefWidth="240" promptText="Selecciona una categoría">
+            <items>
+               <FXCollections fx:factory="observableArrayList">
+                  <String fx:value="Bebida carbonatada" />
+                  <String fx:value="Bebida natural" />
+                  <String fx:value="Agua embotellada" />
+               </FXCollections>
+            </items>
+         </ComboBox>
+      </HBox>
+      <HBox alignment="CENTER_LEFT" spacing="12">
+         <Label minWidth="155" text="Código" />
+         <TextField fx:id="codigo" promptText="Ej. B001" HBox.hgrow="ALWAYS" />
+      </HBox>
+      <HBox alignment="CENTER_LEFT" spacing="12">
+         <Label minWidth="155" text="Nombre" />
+         <TextField fx:id="nombre" promptText="Ej. Cola clásica" HBox.hgrow="ALWAYS" />
+      </HBox>
+      <HBox alignment="CENTER_LEFT" spacing="12">
+         <Label minWidth="155" text="Precio unitario" />
+         <TextField fx:id="precioUnitario" promptText="Ej. 1200" HBox.hgrow="ALWAYS" />
+      </HBox>
+      <HBox alignment="CENTER_LEFT" spacing="12">
+         <Label minWidth="155" text="Stock inicial" />
+         <TextField fx:id="stockInicial" promptText="Ej. 500" HBox.hgrow="ALWAYS" />
+      </HBox>
+      <HBox alignment="CENTER_LEFT" spacing="12">
+         <Label minWidth="155" text="Volumen (mL)" />
+         <TextField fx:id="volumenMl" promptText="Ej. 500" HBox.hgrow="ALWAYS" />
+      </HBox>
+      <Separator />
+      <VBox fx:id="datosCarbonatada" spacing="10" visible="false" managed="false">
+         <Label text="Bebida carbonatada" style="-fx-font-weight: bold;" />
+         <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label minWidth="155" text="Nivel de gasificación" />
+            <TextField fx:id="nivelGasificacion" promptText="Ej. 5" HBox.hgrow="ALWAYS" />
+         </HBox>
+         <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label minWidth="155" text="Sabor" />
+            <TextField fx:id="sabor" promptText="Ej. Cola" HBox.hgrow="ALWAYS" />
+         </HBox>
+      </VBox>
+      <VBox fx:id="datosNatural" spacing="10" visible="false" managed="false">
+         <Label text="Bebida natural" style="-fx-font-weight: bold;" />
+         <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label minWidth="155" text="Porcentaje de fruta" />
+            <TextField fx:id="porcentajeFruta" promptText="Ej. 50" HBox.hgrow="ALWAYS" />
+         </HBox>
+         <CheckBox fx:id="contieneConservantes" text="Contiene conservantes" />
+      </VBox>
+      <VBox fx:id="datosAgua" spacing="10" visible="false" managed="false">
+         <Label text="Agua embotellada" style="-fx-font-weight: bold;" />
+         <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label minWidth="155" text="Tipo de agua" />
+            <ComboBox fx:id="tipoAgua" prefWidth="240" promptText="Selecciona un tipo">
+               <items>
+                  <FXCollections fx:factory="observableArrayList">
+                     <String fx:value="Purificada" />
+                     <String fx:value="Mineral" />
+                     <String fx:value="Saborizada" />
+                  </FXCollections>
+               </items>
+            </ComboBox>
+         </HBox>
+         <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label minWidth="155" text="Origen" />
+            <TextField fx:id="origen" promptText="Ej. Manantial de Los Andes" HBox.hgrow="ALWAYS" />
+         </HBox>
+      </VBox>
+      <Button text="Registrar" onAction="#registrar" />
+   </VBox>
+</ScrollPane>

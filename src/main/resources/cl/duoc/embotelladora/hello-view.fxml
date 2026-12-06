@@ -10,8 +10,8 @@
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
    <Label text="Sistema de gestion de embotelladora" />
-    <Button text="Registrar Productos" />
-   <Button mnemonicParsing="false" text="Listar productos" />
+    <Button text="Registrar productos" onAction="#abrirRegistroProducto" />
+   <Button mnemonicParsing="false" text="Listar productos" onAction="#abrirListadoProductos" />
    <Button mnemonicParsing="false" text="Registrar produccion" />
    <Button mnemonicParsing="false" text="Consultar inventario" />
    <Button mnemonicParsing="false" text="Crear despacho" />
@@ -21,5 +21,4 @@
    <Button mnemonicParsing="false" text="Ver detalle de despacho" />
    <Button mnemonicParsing="false" text="Salir" />
 
-    <Label fx:id="welcomeText" />
 </VBox>
