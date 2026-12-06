@@ -48,12 +48,13 @@ public class RepositorioProducto implements GestionInventario {
         PreparedStatement ps = cnx.prepareStatement(sql))
         ResultSet rs = ps.executeQuery();
         private ArrayList<Producto> productos = new ArrayList<>();
-        while (rs.next()){
-            if(rs.getString("codigo").equals(codigo){
-                rs.getString(1)
+        {
+            while (rs.next()){
+                if(rs.getString("codigo").equals(codigo){
+                    rs.getString(1)
+                }
             }
         }
-
     }
 
     @Override
