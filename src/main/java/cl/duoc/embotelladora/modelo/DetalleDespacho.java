@@ -27,7 +27,10 @@ public class DetalleDespacho {
     }
 
     public int validarCantidad(){
-        if (producto.getStock() > cantidad){
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad debe ser mayor que cero.");
+        }
+        if (cantidad > producto.getStock()){
             throw new StockInsuficienteException("No hay suficiente stock.");
         }else{
             return cantidad;

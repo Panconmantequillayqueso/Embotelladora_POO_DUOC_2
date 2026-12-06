@@ -1,5 +1,6 @@
 package cl.duoc.embotelladora.controller;
 
+import cl.duoc.embotelladora.Excepciones.StockInsuficienteException;
 import cl.duoc.embotelladora.exception.ProductoDuplicadoException;
 import cl.duoc.embotelladora.modelo.AguaEmbotellada;
 import cl.duoc.embotelladora.modelo.BebidaCarbonatada;
@@ -53,7 +54,7 @@ public class RegistrarProductoController {
             servicio.registrar(leerProducto());
             mostrar(Alert.AlertType.INFORMATION, "Producto registrado.");
             codigo.getScene().getWindow().hide();
-        } catch (IllegalArgumentException | ProductoDuplicadoException error) {
+        } catch (IllegalArgumentException | ProductoDuplicadoException | StockInsuficienteException error) {
             mostrar(Alert.AlertType.WARNING, error.getMessage());
         } catch (IOException error) {
             mostrar(Alert.AlertType.ERROR, "No se pudo guardar el producto. " + error.getMessage());

@@ -1,9 +1,12 @@
 package cl.duoc.embotelladora.modelo;
 
+import com.google.gson.annotations.SerializedName;
+
 import java.util.ArrayList;
 
 public class AguaEmbotellada extends Producto{
     private String tipoAgua;
+    @SerializedName(value = "origen", alternate = "Origen")
     private String origen;
 
     public AguaEmbotellada(String codigo, String nombre, double precioUnitario, int stock, int volumenMl, String origen, String tipoAgua) {

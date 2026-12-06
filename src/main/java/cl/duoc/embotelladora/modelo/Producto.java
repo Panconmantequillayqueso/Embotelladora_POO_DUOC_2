@@ -39,7 +39,7 @@ public abstract class Producto {
 
     public double getPrecioUnitario() {return precioUnitario;}
     public void setPrecioUnitario(double precioUnitario) {
-        if (precioUnitario >= 0){
+        if (!Double.isFinite(precioUnitario) || precioUnitario <= 0){
             throw new IllegalArgumentException("El precio no puede ser cero o negativo.");
         }else {
             this.precioUnitario = precioUnitario;
