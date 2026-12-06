@@ -1,7 +1,7 @@
 package cl.duoc.embotelladora.controller;
 
+import cl.duoc.embotelladora.Excepciones.ProductoDuplicadoException;
 import cl.duoc.embotelladora.Excepciones.StockInsuficienteException;
-import cl.duoc.embotelladora.exception.ProductoDuplicadoException;
 import cl.duoc.embotelladora.modelo.AguaEmbotellada;
 import cl.duoc.embotelladora.modelo.BebidaCarbonatada;
 import cl.duoc.embotelladora.modelo.BebidaNatural;

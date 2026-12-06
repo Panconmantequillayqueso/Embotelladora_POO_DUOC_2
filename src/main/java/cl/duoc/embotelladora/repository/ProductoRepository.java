@@ -1,6 +1,6 @@
 package cl.duoc.embotelladora.repository;
 
-import cl.duoc.embotelladora.exception.ProductoDuplicadoException;
+import cl.duoc.embotelladora.Excepciones.ProductoDuplicadoException;
 import cl.duoc.embotelladora.modelo.AguaEmbotellada;
 import cl.duoc.embotelladora.modelo.BebidaCarbonatada;
 import cl.duoc.embotelladora.modelo.BebidaNatural;

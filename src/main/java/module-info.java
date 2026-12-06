@@ -9,6 +9,7 @@ module cl.duoc.embotelladora {
     requires org.controlsfx.controls;
     requires com.dlsc.formsfx;
     requires org.kordamp.bootstrapfx.core;
+    requires java.sql;
 
     opens cl.duoc.embotelladora to javafx.fxml;
     exports cl.duoc.embotelladora;

@@ -15,6 +15,12 @@ public class Despacho {
         CANCELADO
     }
 
+    public Despacho(LocalDate fecha, String numeroDespacho, Cliente cliente, EstadoDespacho estado) {
+        this.setFecha(fecha);
+        this.setNumeroDespacho(numeroDespacho);
+        this.setCliente(cliente);
+        this.setEstado(estado);
+    }
 
     public String getNumeroDespacho() {return numeroDespacho;}
     public void setNumeroDespacho(String numeroDespacho) {this.numeroDespacho = numeroDespacho;}
@@ -39,11 +45,19 @@ public class Despacho {
     }
 
     public double calcularTotal(){
-        return 0;
+        double total = 0;
+        for (DetalleDespacho detalle: detalles){
+            total = total + detalle.calcularSubtotal();
+        }
+        return total;
     }
 
     public int calcularTotalUnidades(){
-        return 0;
+        int cantidadTotal = 0;
+        for (DetalleDespacho detalle : detalles){
+            cantidadTotal = cantidadTotal + detalle.getCantidad();
+        }
+        return cantidadTotal;
     }
 
     public String confirmarDespacho(){
