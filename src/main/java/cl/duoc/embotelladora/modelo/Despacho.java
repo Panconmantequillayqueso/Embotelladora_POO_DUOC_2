@@ -9,6 +9,11 @@ public class Despacho {
     private Cliente cliente;
     private List<DetalleDespacho> detalles;
     private EstadoDespacho estado;
+    public enum EstadoDespacho{
+        PENDIENTE,
+        CONFIRMADO,
+        CANCELADO
+    }
 
     public String getNumeroDespacho() {return numeroDespacho;}
     public void setNumeroDespacho(String numeroDespacho) {this.numeroDespacho = numeroDespacho;}
