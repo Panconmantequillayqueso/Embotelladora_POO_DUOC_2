@@ -22,13 +22,15 @@ public class Despacho {
     public void setCliente(Cliente cliente) {this.cliente = cliente;}
 
     public ArrayList<DetalleDespacho> getDetalles() {return detalles;}
-    public void setDetalles()
+    public void setDetalles(DetalleDespacho detalle){
+        agregarDetalle(detalle);
+    }
 
     public EstadoDespacho getEstado() {return estado;}
     public void setEstado(EstadoDespacho estado) {this.estado = estado;}
 
     public void agregarDetalle(Producto producto, int cantidad){
-        detalles.add()
+        detalles.add();
     }
 
     private enum EstadoDespacho {PENDIENTE,CONFIRMADO,CANCELADO}

@@ -1,6 +1,6 @@
 package cl.duoc.embotelladora.modelo;
 
-import cl.duoc.embotelladora.DAO.StockInsuficienteException;
+import cl.duoc.embotelladora.Excepciones.StockInsuficienteException;
 
 public abstract class Producto {
     protected String codigo;

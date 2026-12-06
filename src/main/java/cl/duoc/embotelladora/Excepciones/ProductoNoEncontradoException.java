@@ -1,4 +1,4 @@
-package cl.duoc.embotelladora.DAO;
+package cl.duoc.embotelladora.Excepciones;
 
 public class ProductoNoEncontradoException extends RuntimeException {
     public ProductoNoEncontradoException(String message) {
