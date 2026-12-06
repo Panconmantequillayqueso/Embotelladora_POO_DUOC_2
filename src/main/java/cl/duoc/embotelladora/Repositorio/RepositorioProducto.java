@@ -13,7 +13,15 @@ public class RepositorioProducto implements GestionInventario {
 
     @Override
     public void agregarStock(String codigo, int cantidad) {
-
+        sql = "SElECT * FROM producto ORDER BY codigo ASC";
+        try (Connection cnx = ConexionDB.getConnection();
+             PreparedStatement ps = cnx.prepareStatement(sql)
+             ResultSet rs = ps.executeQuery(sql))
+        {
+            while(rs.next()){
+                if(rs.getString("codigo").equals(codigo))
+            }
+        }
     }
 
     @Override

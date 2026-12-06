@@ -2,7 +2,6 @@ package cl.duoc.embotelladora.service;
 
 import cl.duoc.embotelladora.Excepciones.ProductoDuplicadoException;
 import cl.duoc.embotelladora.modelo.Producto;
-import cl.duoc.embotelladora.repository.ProductoRepository;
 
 import java.io.IOException;
 

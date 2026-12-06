@@ -6,7 +6,6 @@ import cl.duoc.embotelladora.modelo.AguaEmbotellada;
 import cl.duoc.embotelladora.modelo.BebidaCarbonatada;
 import cl.duoc.embotelladora.modelo.BebidaNatural;
 import cl.duoc.embotelladora.modelo.Producto;
-import cl.duoc.embotelladora.repository.ProductoRepository;
 import cl.duoc.embotelladora.service.ProductoService;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;

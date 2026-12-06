@@ -1,10 +1,10 @@
 package cl.duoc.embotelladora.controller;
 
+import cl.duoc.embotelladora.Repositorio.RepositorioProducto;
 import cl.duoc.embotelladora.modelo.AguaEmbotellada;
 import cl.duoc.embotelladora.modelo.BebidaCarbonatada;
 import cl.duoc.embotelladora.modelo.BebidaNatural;
 import cl.duoc.embotelladora.modelo.Producto;
-import cl.duoc.embotelladora.repository.ProductoRepository;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -33,7 +33,7 @@ public class ListarProductosController {
         columnaStock.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getStock()));
         columnaVolumen.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getVolumenMl()));
 
-        ProductoRepository repositorio = new ProductoRepository(Path.of("datos", "productos.json"));
+        RepositorioProducto repositorio = new RepositorioProducto();
         try {
             tablaProductos.getItems().setAll(repositorio.listarProductos());
         } catch (IOException error) {
