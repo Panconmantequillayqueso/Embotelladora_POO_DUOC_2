@@ -24,7 +24,7 @@ CREATE TABLE cliente (
     nombre                VARCHAR(100)   NOT NULL,
     direccion             VARCHAR(50)   NOT NULL,
     telefono              VARCHAR(15)   NOT NULL,
-    CONSTRAINT  pk_rut PRIMARY KEY (rut),
+    CONSTRAINT  pk_rut PRIMARY KEY (rut)
 );
 
 CREATE TABLE despacho (
@@ -41,7 +41,7 @@ CREATE TABLE detalle_despacho (
     cantidad              INT           NOT NULL,
     precio_unitario       DECIMAL(10,2) NOT NULL,
     despacho              VARCHAR(15)   NOT NULL,
-    CONSTRAINT pk_detalle_producto_despacho PRIMARY KEY (producto, despacho),
+    CONSTRAINT pk_detalle_producto_despacho PRIMARY KEY (despacho, producto),
     CONSTRAINT fk_producto                  FOREIGN KEY (producto) REFERENCES producto(codigo),
     CONSTRAINT fk_despacho                  FOREIGN KEY (despacho) REFERENCES despacho(numero_despacho)
 );
