@@ -1,13 +1,14 @@
 package cl.duoc.embotelladora.modelo;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Despacho {
     private String numeroDespacho;
     private LocalDate fecha;
     private Cliente cliente;
-    private List<DetalleDespacho> detalles;
+    private ArrayList<DetalleDespacho> detalles = new ArrayList<>();
     private EstadoDespacho estado;
 
 
@@ -20,15 +21,17 @@ public class Despacho {
     public Cliente getCliente() {return cliente;}
     public void setCliente(Cliente cliente) {this.cliente = cliente;}
 
-    public List<DetalleDespacho> getDetalles() {return detalles;}
-    public void setDetalles(List<DetalleDespacho> detalles) {this.detalles = detalles;}
+    public ArrayList<DetalleDespacho> getDetalles() {return detalles;}
+    public void setDetalles()
 
     public EstadoDespacho getEstado() {return estado;}
     public void setEstado(EstadoDespacho estado) {this.estado = estado;}
 
     public void agregarDetalle(Producto producto, int cantidad){
-
+        detalles.add()
     }
+
+    private enum EstadoDespacho {PENDIENTE,CONFIRMADO,CANCELADO}
 
     public double calcularTotal(){
         return 0;
