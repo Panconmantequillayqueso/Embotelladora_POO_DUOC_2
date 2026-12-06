@@ -11,13 +11,28 @@ public class BebidaCarbonatada extends Producto {
     }
 
     public double getNivelGasificacion() {return nivelGasificacion;}
-    public void setNivelGasificacion(double nivelGasificacion) {this.nivelGasificacion = nivelGasificacion;}
+    public void setNivelGasificacion(double nivelGasificacion) {
+        if (nivelGasificacion > 100 || nivelGasificacion < 0) {
+            throw new IllegalArgumentException("El nivel de gasificación debe ser un porcentaje.");
+        } else {
+            this.nivelGasificacion = nivelGasificacion;
+        }
+    }
 
     public String getSabor() {return sabor;}
-    public void setSabor(String sabor) {this.sabor = sabor;}
+    public void setSabor(String sabor) {
+        if(sabor.trim().equals("")){
+            throw new IllegalArgumentException("Introduzca sabor.");
+        }else{
+            this.sabor = sabor;
+        }
+    }
 
     @Override
-    public double calcularPrecio() {return 0;}
+    public double calcularPrecio() {
+        double recargoGasificacion = (precioUnitario * nivelGasificacion)/100;
+        return precioUnitario + recargoGasificacion;
+    }
 
     @Override
     public String obtenerDescripcion() {return "";}

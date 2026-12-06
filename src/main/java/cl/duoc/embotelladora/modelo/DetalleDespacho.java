@@ -1,5 +1,7 @@
 package cl.duoc.embotelladora.modelo;
 
+import cl.duoc.embotelladora.Excepciones.StockInsuficienteException;
+
 public class DetalleDespacho {
     private Producto producto;
     private int cantidad;
@@ -21,10 +23,14 @@ public class DetalleDespacho {
     public void setProducto(Producto producto) {this.producto = producto;}
 
     public double calcularSubtotal(){
-        return 0;
+        return precioUnitario * cantidad;
     }
 
     public int validarCantidad(){
-        return 0;
+        if (producto.getStock() > cantidad){
+            throw new StockInsuficienteException("No hay suficiente stock.");
+        }else{
+            return cantidad;
+        }
     }
 }
