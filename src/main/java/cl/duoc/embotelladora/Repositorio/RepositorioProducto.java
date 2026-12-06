@@ -7,20 +7,31 @@ import cl.duoc.embotelladora.service.ConexionDB;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 
 public class RepositorioProducto implements GestionInventario {
 
     @Override
     public void agregarStock(String codigo, int cantidad) {
-        sql = "SElECT * FROM producto ORDER BY codigo ASC";
+        String sql = "SELECT * FROM producto ORDER BY codigo ASC";
         try (Connection cnx = ConexionDB.getConnection();
-             PreparedStatement ps = cnx.prepareStatement(sql)
+             PreparedStatement ps = cnx.prepareStatement(sql);
              ResultSet rs = ps.executeQuery(sql))
         {
             while(rs.next()){
-                if(rs.getString("codigo").equals(codigo))
+                if (rs.getString("codigo").equals(codigo)) {
+                    int stockactual = rs.getInt("stock");
+                    int stockagregado = stockactual + cantidad;
+                    String sql2 = "UPDATE producto SET stock = ? WHERE codigo = ?";
+                    PreparedStatement ps2 = cnx.prepareStatement(sql2);
+                    ps2.setInt(1,stockagregado);
+                    ps2.setString(2,codigo);
+                    ps2.executeQuery();
+                }
             }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
     }
 
