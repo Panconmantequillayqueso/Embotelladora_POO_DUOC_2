@@ -3,16 +3,17 @@ package cl.duoc.embotelladora.service;
 import cl.duoc.embotelladora.Excepciones.ProductoDuplicadoException;
 import cl.duoc.embotelladora.modelo.Producto;
 
-import java.io.IOException;
+import cl.duoc.embotelladora.Repositorio.RepositorioProducto;
+import java.sql.SQLException;
 
 public class ProductoService {
-    private final ProductoRepository repositorio;
+    private final RepositorioProducto repositorio;
 
-    public ProductoService(ProductoRepository repositorio) {
+    public ProductoService(RepositorioProducto repositorio) {
         this.repositorio = repositorio;
     }
 
-    public void registrar(Producto producto) throws IOException, ProductoDuplicadoException {
+    public void registrar(Producto producto) throws SQLException, ProductoDuplicadoException {
         if (producto.getCodigo().isBlank() || producto.getNombre().isBlank()) {
             throw new IllegalArgumentException("Ingresa el código y el nombre.");
         }

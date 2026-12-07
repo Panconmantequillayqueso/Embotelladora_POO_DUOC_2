@@ -1,5 +1,8 @@
 package cl.duoc.embotelladora.modelo;
 
+import cl.duoc.embotelladora.Excepciones.DespachoInvalidoException;
+import cl.duoc.embotelladora.Excepciones.StockInsuficienteException;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 
@@ -41,6 +44,7 @@ public class Despacho {
     public void setEstado(EstadoDespacho estado) {this.estado = estado;}
 
     public void agregarDetalle(Producto producto, int cantidad){
+        exigirPendiente();
         setDetalles(new DetalleDespacho(producto, cantidad, producto.calcularPrecio()));
     }
 
@@ -60,12 +64,34 @@ public class Despacho {
         return cantidadTotal;
     }
 
-    public String confirmarDespacho(){
-        return "";
+    public String confirmarDespacho() {
+        exigirPendiente();
+        if (detalles.isEmpty()) {
+            throw new DespachoInvalidoException("Agrega al menos un producto antes de confirmar.");
+        }
+        java.util.Map<Producto, Integer> cantidades = new java.util.IdentityHashMap<>();
+        for (DetalleDespacho detalle : detalles) {
+            cantidades.merge(detalle.getProducto(), detalle.validarCantidad(), Math::addExact);
+        }
+        for (var linea : cantidades.entrySet()) {
+            if (linea.getValue() > linea.getKey().getStock()) {
+                throw new StockInsuficienteException("Stock insuficiente para " + linea.getKey().getCodigo() + ".");
+            }
+        }
+        cantidades.forEach(Producto::descontarStock);
+        estado = EstadoDespacho.CONFIRMADO;
+        return "Despacho confirmado.";
     }
 
-    public String cancelarDespacho(){
-        return "";
+    public String cancelarDespacho() {
+        exigirPendiente();
+        estado = EstadoDespacho.CANCELADO;
+        return "Despacho cancelado.";
     }
 
+    private void exigirPendiente() {
+        if (estado != EstadoDespacho.PENDIENTE) {
+            throw new DespachoInvalidoException("Selecciona un despacho pendiente.");
+        }
+    }
 }
