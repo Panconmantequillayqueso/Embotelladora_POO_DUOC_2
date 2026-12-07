@@ -1,5 +1,4 @@
-DROP DATABASE IF EXISTS embotelladora;
-CREATE DATABASE embotelladora CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci;
+CREATE DATABASE IF NOT EXISTS embotelladora CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci;
 USE embotelladora;
 
 CREATE TABLE producto (

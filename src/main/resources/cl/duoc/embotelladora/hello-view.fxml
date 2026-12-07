@@ -167,7 +167,7 @@
                                  <Label minWidth="155" text="Cantidad producida" />
                                  <TextField fx:id="cantidadProduccion" promptText="Ej. 30" />
                               </HBox>
-                              <Button text="Registrar ingreso" disable="true" />
+                              <Button text="Registrar ingreso" onAction="#registrarProduccion" />
                               <Label fx:id="mensajeProduccion" wrapText="true" />
                            </VBox>
                         </StackPane>
@@ -185,15 +185,15 @@
                      <HBox alignment="CENTER_LEFT" spacing="10">
                         <Label text="Código del producto" />
                         <TextField promptText="Ej. B001" fx:id="codigoInventario" />
-                        <Button text="Consultar" disable="true" fx:id="consultarInventario" />
-                        <Button text="Ver existencias" disable="true" fx:id="verExistencias" />
+                        <Button text="Consultar" onAction="#consultarInventario" />
+                        <Button text="Ver existencias" onAction="#verExistencias" />
                      </HBox>
                      <TableView VBox.vgrow="ALWAYS" fx:id="tablaInventario">
                         <columnResizePolicy>
                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN" />
                         </columnResizePolicy>
                         <placeholder>
-                           <Label text="Los registros aparecerán al conectar la consulta." />
+                           <Label text="Sin registros." />
                         </placeholder>
                         <columns>
                            <TableColumn text="Código" prefWidth="100" fx:id="colInventarioCodigo" />
@@ -229,17 +229,45 @@
                         <TextField promptText="" prefWidth="280" fx:id="volumenEdicion" />
                      </HBox>
                      <HBox spacing="10">
-                        <Button text="Actualizar producto" disable="true" fx:id="actualizarProducto" />
-                        <Button text="Eliminar producto" disable="true" fx:id="eliminarProducto" />
+                        <Button text="Actualizar producto" onAction="#actualizarProducto" />
+                        <Button text="Eliminar producto" onAction="#eliminarProducto" />
                      </HBox>
                      <Label wrapText="true" fx:id="mensajeEdicionProducto" />
+                  </VBox>
+               </content>
+            </Tab>
+            <Tab text="Clientes">
+               <content>
+                  <VBox spacing="12">
+                     <padding><Insets top="16" right="16" bottom="16" left="16" /></padding>
+                     <HBox spacing="8">
+                        <TextField fx:id="rutCliente" promptText="RUT" />
+                        <TextField fx:id="nombreCliente" promptText="Nombre" />
+                        <TextField fx:id="direccionCliente" promptText="Dirección" />
+                        <TextField fx:id="telefonoCliente" promptText="Teléfono" />
+                     </HBox>
+                     <HBox spacing="8">
+                        <Button text="Registrar" onAction="#registrarCliente" />
+                        <Button text="Actualizar" onAction="#actualizarCliente" />
+                        <Button text="Eliminar" onAction="#eliminarCliente" />
+                        <Button text="Limpiar" onAction="#limpiarCliente" />
+                     </HBox>
+                     <TableView fx:id="tablaClientes" VBox.vgrow="ALWAYS">
+                        <columns>
+                           <TableColumn fx:id="colClienteRut" text="RUT" prefWidth="125" />
+                           <TableColumn fx:id="colClienteNombre" text="Nombre" prefWidth="220" />
+                           <TableColumn fx:id="colClienteDireccion" text="Dirección" prefWidth="250" />
+                           <TableColumn fx:id="colClienteTelefono" text="Teléfono" prefWidth="150" />
+                        </columns>
+                     </TableView>
+                     <Label fx:id="mensajeCliente" wrapText="true" />
                   </VBox>
                </content>
             </Tab>
             <Tab text="Despachos">
                <content>
                   <VBox spacing="6">
-                     <Label text="Los botones de operación se habilitarán al conectar MySQL." style="-fx-padding: 12 16 0 16;" wrapText="true" />
+
                      <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
                         <tabs>
                            <Tab text="Crear">
@@ -261,7 +289,7 @@
                                        <Label text="Fecha" minWidth="150" />
                                        <DatePicker promptText="Elige una fecha" prefWidth="280" fx:id="fechaDespacho" />
                                     </HBox>
-                                    <Button text="Crear despacho" disable="true" fx:id="crearDespacho" />
+                                    <Button text="Crear despacho" onAction="#crearDespacho" />
                                     <Label wrapText="true" fx:id="mensajeCrearDespacho" />
                                  </VBox>
                               </content>
@@ -285,13 +313,13 @@
                                        <Label text="Cantidad" minWidth="150" />
                                        <TextField promptText="Ej. 10" prefWidth="280" fx:id="cantidadDespacho" />
                                     </HBox>
-                                    <Button text="Agregar producto" disable="true" fx:id="agregarProductoDespacho" />
+                                    <HBox spacing="8"><Button text="Agregar producto" onAction="#agregarProductoDespacho" /><Button text="Quitar producto seleccionado" onAction="#quitarProductoDespacho" /></HBox>
                                     <TableView VBox.vgrow="ALWAYS" fx:id="tablaProductosDespacho">
                                        <columnResizePolicy>
                                           <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN" />
                                        </columnResizePolicy>
                                        <placeholder>
-                                          <Label text="Los registros aparecerán al conectar la consulta." />
+                                          <Label text="Sin registros." />
                                        </placeholder>
                                        <columns>
                                           <TableColumn text="Producto" prefWidth="240" fx:id="colAgregarProducto" />
@@ -319,7 +347,7 @@
                                           <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN" />
                                        </columnResizePolicy>
                                        <placeholder>
-                                          <Label text="Los registros aparecerán al conectar la consulta." />
+                                          <Label text="Sin registros." />
                                        </placeholder>
                                        <columns>
                                           <TableColumn text="Producto" prefWidth="230" fx:id="colConfirmarProducto" />
@@ -330,8 +358,8 @@
                                     <HBox alignment="CENTER_LEFT" spacing="18">
                                        <Label text="Total de unidades: —" fx:id="unidadesConfirmacion" />
                                        <Label text="Monto total: —" fx:id="montoConfirmacion" />
-                                       <Button text="Confirmar despacho" disable="true" fx:id="confirmarDespacho" />
-                                       <Button text="Cancelar despacho" disable="true" fx:id="cancelarDespacho" />
+                                       <Button text="Confirmar despacho" onAction="#confirmarDespacho" />
+                                       <Button text="Cancelar despacho" onAction="#cancelarDespacho" />
                                     </HBox>
                                     <Label wrapText="true" fx:id="mensajeConfirmarDespacho" />
                                  </VBox>
@@ -346,14 +374,14 @@
                                     <Label text="Historial de despachos" style="-fx-font-size: 22px; -fx-font-weight: bold;" />
                                     <HBox alignment="CENTER_LEFT" spacing="10">
                                        <TextField promptText="Número de despacho o cliente" fx:id="filtroDespacho" />
-                                       <Button text="Buscar" disable="true" fx:id="buscarDespachos" />
+                                       <Button text="Buscar" onAction="#buscarDespachos" />
                                     </HBox>
                                     <TableView VBox.vgrow="ALWAYS" fx:id="tablaHistorial">
                                        <columnResizePolicy>
                                           <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN" />
                                        </columnResizePolicy>
                                        <placeholder>
-                                          <Label text="Los registros aparecerán al conectar la consulta." />
+                                          <Label text="Sin registros." />
                                        </placeholder>
                                        <columns>
                                           <TableColumn text="Número" prefWidth="110" fx:id="colHistorialNumero" />
@@ -378,13 +406,13 @@
                                        <Label text="Despacho" minWidth="150" />
                                        <ComboBox promptText="Selecciona despacho" prefWidth="280" fx:id="despachoDetalle" />
                                     </HBox>
-                                    <Button text="Consultar detalle" disable="true" fx:id="consultarDetalle" />
+                                    <HBox spacing="8"><Button text="Consultar detalle" onAction="#consultarDetalle" /><Button text="Abrir detalle en otra ventana" onAction="#abrirVentanaDetalle" /></HBox>
                                     <TableView VBox.vgrow="ALWAYS" fx:id="tablaDetalleDespacho">
                                        <columnResizePolicy>
                                           <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN" />
                                        </columnResizePolicy>
                                        <placeholder>
-                                          <Label text="Los registros aparecerán al conectar la consulta." />
+                                          <Label text="Sin registros." />
                                        </placeholder>
                                        <columns>
                                           <TableColumn text="Producto" prefWidth="190" fx:id="colDetalleProducto" />

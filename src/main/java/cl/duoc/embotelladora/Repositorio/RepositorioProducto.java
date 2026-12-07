@@ -1,64 +1,45 @@
 package cl.duoc.embotelladora.Repositorio;
 
+import cl.duoc.embotelladora.dao.ProductoDAO;
+import cl.duoc.embotelladora.dao.ProductoDAOImp;
 import cl.duoc.embotelladora.modelo.GestionInventario;
 import cl.duoc.embotelladora.modelo.Producto;
-import cl.duoc.embotelladora.service.ConexionDB;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
+import java.util.List;
 
 public class RepositorioProducto implements GestionInventario {
+    private final ProductoDAO dao = new ProductoDAOImp();
 
-    @Override
-    public void agregarStock(String codigo, int cantidad) {
-        String sql = "SELECT * FROM producto ORDER BY codigo ASC";
-        try (Connection cnx = ConexionDB.getConnection();
-             PreparedStatement ps = cnx.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery(sql))
-        {
-            while(rs.next()){
-                if (rs.getString("codigo").equals(codigo)) {
-                    int stockactual = rs.getInt("stock");
-                    int stockagregado = stockactual + cantidad;
-                    String sql2 = "UPDATE producto SET stock = ? WHERE codigo = ?";
-                    PreparedStatement ps2 = cnx.prepareStatement(sql2);
-                    ps2.setInt(1,stockagregado);
-                    ps2.setString(2,codigo);
-                    ps2.executeQuery();
-                }
-            }
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+    public void registrar(Producto producto) throws SQLException {
+        dao.registrar(producto);
+    }
+
+    public void actualizar(String codigo, String nombre, double precio, int volumen) throws SQLException {
+        dao.actualizar(codigo, nombre, precio, volumen);
+    }
+
+    public void eliminar(String codigo) throws SQLException {
+        dao.eliminar(codigo);
     }
 
     @Override
-    public void descontarStock(String codigo, int cantidad) {
-
+    public List<Producto> listarProductos() throws SQLException {
+        return dao.listarProductos();
     }
 
     @Override
-    public void consultarStock(String codigo) {
-        String sql = "SELECT * FROM producto ORDER BY codigo ASC";
-
-        try(Connection cnx = ConexionDB.getConnection();
-        PreparedStatement ps = cnx.prepareStatement(sql))
-        ResultSet rs = ps.executeQuery();
-        private ArrayList<Producto> productos = new ArrayList<>();
-        {
-            while (rs.next()){
-                if(rs.getString("codigo").equals(codigo){
-                    rs.getString(1)
-                }
-            }
-        }
+    public int consultarStock(String codigo) throws SQLException {
+        return dao.consultarStock(codigo);
     }
 
     @Override
-    public void listarProductos() {
+    public void agregarStock(String codigo, int cantidad) throws SQLException {
+        dao.agregarStock(codigo, cantidad);
+    }
 
+    @Override
+    public void descontarStock(String codigo, int cantidad) throws SQLException {
+        dao.descontarStock(codigo, cantidad);
     }
 }

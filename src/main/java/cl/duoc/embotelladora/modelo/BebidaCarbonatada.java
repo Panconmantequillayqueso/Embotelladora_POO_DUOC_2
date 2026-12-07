@@ -35,5 +35,5 @@ public class BebidaCarbonatada extends Producto {
     }
 
     @Override
-    public String obtenerDescripcion() {return "";}
+    public String obtenerDescripcion() {return "Bebida carbonatada sabor " + sabor;}
 }

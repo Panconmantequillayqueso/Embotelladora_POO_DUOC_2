@@ -69,20 +69,20 @@ public abstract class Producto {
 
     public abstract String obtenerDescripcion();
 
-    public void agregarStock(int stock){
-        if(stock <=0){
-            throw new IllegalArgumentException("El stock no puede ser negativo.");
-        }else {
-            this.setStock(stock);
+    public void agregarStock(int cantidad) {
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad debe ser mayor que cero.");
         }
+        setStock(Math.addExact(stock, cantidad));
     }
 
-    public void descontarStock(int stock){
-        int stockActual = this.getStock();
-        if(stock > stockActual){
-            throw new StockInsuficienteException("Stock insuficiente.");
-        }else{
-           this.setStock(stock);
+    public void descontarStock(int cantidad) {
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad debe ser mayor que cero.");
         }
+        if (cantidad > stock) {
+            throw new StockInsuficienteException("Stock insuficiente.");
+        }
+        setStock(stock - cantidad);
     }
 }
