@@ -412,8 +412,12 @@ public class HelloController {
     }
 
     private Cliente leerCliente() {
-        return new Cliente(requerido(rutCliente, "el RUT"), requerido(nombreCliente, "el nombre"),
-                requerido(direccionCliente, "la dirección"), requerido(telefonoCliente, "el teléfono"));
+        if (rutCliente.getText().length() >= 10){
+            throw new IllegalArgumentException("Rut supera el límite de caracteres");
+        }else {
+            return new Cliente(requerido(rutCliente, "el RUT"), requerido(nombreCliente, "el nombre"),
+                    requerido(direccionCliente, "la dirección"), requerido(telefonoCliente, "el teléfono"));
+        }
     }
 
     @FXML private void registrarProduccion() {
@@ -434,7 +438,7 @@ public class HelloController {
         });
     }
 
-    @FXML private void verExistencias() {
+    @FXML private void limpiar() {
         ejecutar(mensajeInventario, () -> {
             codigoInventario.clear();
             recargarDatos();
