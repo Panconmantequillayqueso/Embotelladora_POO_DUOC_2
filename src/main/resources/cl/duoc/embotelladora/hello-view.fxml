@@ -186,7 +186,7 @@
                         <Label text="Código del producto" />
                         <TextField promptText="Ej. B001" fx:id="codigoInventario" />
                         <Button text="Consultar" onAction="#consultarInventario" />
-                        <Button text="Ver existencias" onAction="#verExistencias" />
+                        <Button text="Limpiar" onAction="#limpiar" />
                      </HBox>
                      <TableView VBox.vgrow="ALWAYS" fx:id="tablaInventario">
                         <columnResizePolicy>
