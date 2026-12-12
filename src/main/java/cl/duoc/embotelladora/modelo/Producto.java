@@ -48,8 +48,8 @@ public abstract class Producto {
 
     public int getStock() {return stock;}
     public void setStock(int stock) {
-            if(stock < 0){
-                throw new StockInsuficienteException("El stock inicial no puede ser negativo.");
+            if(stock <= 1){
+                throw new StockInsuficienteException("El stock inicial debe ser mayor que 0.");
             }else {
                this.stock = stock;
             }
